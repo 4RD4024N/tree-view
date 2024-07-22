@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Node from './Node';
+import './branch.css';
 
 const Branch = ({ item, level, onAdd, onDelete }) => {
     const [selected, setSelected] = useState(false);
@@ -20,7 +21,7 @@ const Branch = ({ item, level, onAdd, onDelete }) => {
     };
 
     return (
-        <>
+        <div className="branch-container">
             <Node
                 item={item}
                 selected={selected}
@@ -31,7 +32,7 @@ const Branch = ({ item, level, onAdd, onDelete }) => {
                 onDelete={onDelete}
             />
             {selected && renderBranches()}
-        </>
+        </div>
     );
 };
 

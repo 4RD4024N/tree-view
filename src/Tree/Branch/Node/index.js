@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './Node.css';
 
 const Node = ({ item, hasChildren, level, onToggle, onAdd, onDelete, selected }) => {
     const [showForm, setShowForm] = useState(false);
@@ -6,7 +7,7 @@ const Node = ({ item, hasChildren, level, onToggle, onAdd, onDelete, selected })
     const [newType, setNewType] = useState('DIRECTORY');
 
     const type = item.type === 'DIRECTORY' ? 'Folder' : 'File';
-    const arrow = hasChildren ? (selected ? '▼' : '▶') : '';
+    const arrowClass = selected ? 'arrow down' : 'arrow';
 
     const handleAddClick = () => {
         setShowForm(true);
@@ -15,6 +16,12 @@ const Node = ({ item, hasChildren, level, onToggle, onAdd, onDelete, selected })
     const handleFormSubmit = (e) => {
         e.preventDefault();
         onAdd(item, newName, newType);
+        setShowForm(false);
+        setNewName('');
+        setNewType('DIRECTORY');
+    };
+
+    const handleCancelClick = () => {
         setShowForm(false);
         setNewName('');
         setNewType('DIRECTORY');
@@ -29,13 +36,17 @@ const Node = ({ item, hasChildren, level, onToggle, onAdd, onDelete, selected })
     };
 
     return (
-        <div style={{ paddingLeft: `${level * 16}px`, display: 'flex', alignItems: 'center' }}>
-            <span onClick={onToggle} style={{ cursor: 'pointer', marginRight: '8px' }}>{arrow}</span>
-            {item.name} ({type})
-            <button onClick={handleAddClick} style={{ marginLeft: '8px' }}>+</button>
-            <button onClick={handleDeleteClick} style={{ marginLeft: '8px' }}>-</button>
+        <div className="node-container" style={{ paddingLeft: `${level * 16}px` }}>
+            <div className="node-content" onClick={onToggle}>
+                <span className={arrowClass}>▶</span>
+                <span className="name-type" data-type={`(${type})`}>{item.name}</span>
+            </div>
+            <div className="node-buttons">
+                {item.type === 'DIRECTORY' && <button onClick={handleAddClick}>+</button>}
+                <button onClick={handleDeleteClick}>-</button>
+            </div>
             {showForm && (
-                <form onSubmit={handleFormSubmit} style={{ marginLeft: '8px' }}>
+                <form className="add-form" onSubmit={handleFormSubmit}>
                     <input
                         type="text"
                         value={newName}
@@ -47,7 +58,8 @@ const Node = ({ item, hasChildren, level, onToggle, onAdd, onDelete, selected })
                         <option value="DIRECTORY">Folder</option>
                         <option value="FILE">File</option>
                     </select>
-                    <button type="submit">Add</button>
+                    <button type="submit" className='but'>Add</button>
+                    <button type="button" className='but' onClick={handleCancelClick}>Cancel</button>
                 </form>
             )}
         </div>

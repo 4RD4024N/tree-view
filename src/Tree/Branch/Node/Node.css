@@ -1,0 +1,106 @@
+/* Node.css */
+
+.node-container {
+    display: flex;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.node-content {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.node-content span {
+    margin-right: 8px;
+    user-select: none;
+}
+
+.node-content .arrow {
+    margin-right: 8px;
+    user-select: none;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.node-content .arrow.down {
+    transform: rotate(90deg);
+}
+
+.node-content .name-type {
+    font-weight: bold;
+}
+
+.node-content .name-type::after {
+    content: attr(data-type);
+    font-weight: normal;
+    margin-left: 4px;
+    color: #666;
+}
+
+.node-buttons {
+    margin-left: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.node-buttons button {
+    margin-left: 4px;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 4px;
+    outline: none;
+}
+
+.node-buttons button:hover {
+    background-color: #eee;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.add-form {
+    display: flex;
+    align-items: center;
+    margin-left: 16px;
+    gap: 8px;
+    padding: 8px;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.add-form input,
+.add-form select {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.add-form input:focus,
+.add-form select:focus {
+    border-color: #777;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.add-form button {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 4px;
+    outline: none;
+}
+
+.add-form button:hover {
+    background-color: #eee;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
