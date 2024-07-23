@@ -21,15 +21,19 @@
     margin-right: 8px;
     user-select: none;
     display: inline-block;
-    transition: transform 0.4s ease;
+    transition: transform 0.4s ease, color 0.4s ease;
+    font-size: 18px;
 }
 
 .node-content .arrow.down {
     transform: rotate(90deg);
+    color: #3498db;
 }
 
 .node-content .name-type {
     font-weight: bold;
+    position: relative;
+    transition: color 0.4s ease;
 }
 
 .node-content .name-type::after {
@@ -37,6 +41,7 @@
     font-weight: normal;
     margin-left: 4px;
     color: #666;
+    transition: color 0.4s ease;
 }
 
 .node-buttons {
@@ -47,19 +52,31 @@
 
 .node-buttons button {
     margin-left: 4px;
-    padding: 4px 8px;
+    padding: 4px 12px;
     border: 1px solid #ccc;
     background-color: #f9f9f9;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
     border-radius: 4px;
     outline: none;
+    font-size: 14px;
 }
 
 .node-buttons button:hover {
-    background-color: #eee;
+    background-color: #3498db;
+    color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.form-container {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease;
+}
+
+.form-container.open {
+    max-height: 200px; /* Adjust based on the content height */
 }
 
 .add-form {
@@ -67,7 +84,7 @@
     align-items: center;
     margin-left: 16px;
     gap: 8px;
-    padding: 8px;
+    padding: 12px;
     background-color: #f9f9f9;
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -76,31 +93,35 @@
 
 .add-form input,
 .add-form select {
-    padding: 4px 8px;
+    padding: 6px 12px;
     border: 1px solid #ccc;
     border-radius: 4px;
     outline: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    font-size: 14px;
 }
 
 .add-form input:focus,
 .add-form select:focus {
-    border-color: #777;
+    border-color: #3498db;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #eef5ff;
 }
 
 .add-form button {
-    padding: 4px 8px;
+    padding: 6px 12px;
     border: 1px solid #ccc;
     background-color: #fff;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
     border-radius: 4px;
     outline: none;
+    font-size: 14px;
 }
 
 .add-form button:hover {
-    background-color: #eee;
+    background-color: #3498db;
+    color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
